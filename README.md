@@ -65,4 +65,4 @@
 
 ## Статус проверки на физическом железе
 
-Физические планшеты **Samsung Galaxy Tab 3 7.0 (SM-T210/T211, API 19)** и **TurboPad 910 (RK3066, API 16)** на момент публикации не тестировались локально. Все статические, сборочные, ELF/ABI, юнит- и хостовые MNN-проверки пройдены (подробности в [dist/DEVICE_COMPATIBILITY.md](dist/DEVICE_COMPATIBILITY.md) и [dist/TEST_REPORT.md](dist/TEST_REPORT.md)).
+**Samsung Galaxy Tab 3 7.0 (SM-T210/T211, API 19)** на момент публикации не тестировался. **TurboPad 910 (RK3066, API 16, Android 4.1.1)** проверен на физическом устройстве: APK установлен, модель импортирована и активирована, синтез речи MNN и системный TTS работают, словарь ударений загружается. Все статические, сборочные, ELF/ABI, юнит- и хостовые MNN-проверки также пройдены (подробности в [dist/DEVICE_COMPATIBILITY.md](dist/DEVICE_COMPATIBILITY.md) и [dist/TEST_REPORT.md](dist/TEST_REPORT.md)).
