@@ -66,6 +66,9 @@ public class RuVoiceTtsService extends TextToSpeechService {
     protected synchronized void ensureInitialized() {
         if (pipeline != null) return;
         repo = new ModelRepository(this);
+        // The engine is usually driven from the system TTS settings or a reader
+        // app; make sure the single installed model is active without opening the UI.
+        repo.ensureModelActiveForService();
         userDict = new UserDictionaryStore(new File(getFilesDir(), "user_dicts.json"));
         stressPlacer = new StressPlacer();
         try {
@@ -272,6 +275,7 @@ public class RuVoiceTtsService extends TextToSpeechService {
                     callback.error();
                     return false;
                 }
+                PcmGain.apply(pcm, repo.getVolumeGain());
                 totalSamples += pcm.length;
                 if (!streamPcmShorts(pcm, callback, maxBufBytes)) {
                     callback.done();

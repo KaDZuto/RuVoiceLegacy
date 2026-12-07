@@ -34,6 +34,7 @@ import ru.ruvoicelegacy.tts.model.ModelManifest;
 import ru.ruvoicelegacy.tts.model.ModelRepository;
 import ru.ruvoicelegacy.tts.model.ModelVerifier;
 import ru.ruvoicelegacy.tts.nativebridge.MnnTtsBridge;
+import ru.ruvoicelegacy.tts.service.PcmGain;
 import ru.ruvoicelegacy.tts.service.TtsLog;
 import ru.ruvoicelegacy.tts.text.StressPlacer;
 import ru.ruvoicelegacy.tts.text.TextPipeline;
@@ -77,6 +78,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         repo = new ModelRepository(this);
+        repo.ensureModelActiveForService();
         userDict = new UserDictionaryStore(new File(getFilesDir(), "user_dicts.json"));
         stressPlacer = new StressPlacer();
         try {
@@ -308,6 +310,7 @@ public class MainActivity extends Activity {
                         spkId, rate, pitch);
                 if (stopDirectPlay) break;
                 if (pcm != null && pcm.length > 0) {
+                    PcmGain.apply(pcm, repo.getVolumeGain());
                     track.write(pcm, 0, pcm.length);
                 }
             }
@@ -787,6 +790,23 @@ public class MainActivity extends Activity {
             @Override public void onStopTrackingTouch(SeekBar sb) {}
         });
         ll.addView(pitchBar);
+
+        final TextView volTv = new TextView(this);
+        volTv.setText(String.format(Locale.US, "Громкость: %.2fx", repo.getVolumeGain()));
+        ll.addView(volTv);
+        SeekBar volBar = new SeekBar(this);
+        volBar.setMax(300); // 0.00 .. 3.00
+        volBar.setProgress(Math.round(repo.getVolumeGain() * 100));
+        volBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
+                float g = p / 100.0f;
+                repo.setVolumeGain(g);
+                volTv.setText(String.format(Locale.US, "Громкость: %.2fx", g));
+            }
+            @Override public void onStartTrackingTouch(SeekBar sb) {}
+            @Override public void onStopTrackingTouch(SeekBar sb) {}
+        });
+        ll.addView(volBar);
 
         final TextView thrTv = new TextView(this);
         thrTv.setText("Потоки CPU MNN: " + repo.getNumThreads() + " (рекомендуется 2 для Dual Cortex-A9)");
