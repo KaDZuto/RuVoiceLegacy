@@ -1,0 +1,21 @@
+{
+  "model": "v5_6_ru",
+  "accented_text": "Мен+я зов+ут Л+ёва Корол+ёв. +Я +из г+отов. +И +я уж+е гот+ов откр+ыть вс+е в+аши замк+и люб+ой сл+ожности!",
+  "speaker": "xenia",
+  "l2_mnn_dur_max_diff": 7.62939453125e-05,
+  "l2_mnn_pitch_max_diff": 9.5367431640625e-07,
+  "l2_mnn_audio_max_diff": 0.00906478613615036,
+  "l2_mnn_audio_rmse": 0.0003706091083586216,
+  "l2_mnn_snr_db": 48.0007889883108,
+  "mnn_audio_dur_s": 7.3125,
+  "mnn_synth_time_s": 0.08035817500001485,
+  "mnn_rtf_x86": 0.010989152136754167,
+  "mnn_files": {
+    "acoustic_dec.mnn": 11598304,
+    "acoustic_enc.mnn": 14250864,
+    "dur_predictor.mnn": 2316972,
+    "model_meta.json": 49996,
+    "pitch_predictor.mnn": 2315452,
+    "vocoder.mnn": 58316792
+  }
+}

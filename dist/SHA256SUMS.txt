@@ -1,0 +1,4 @@
+91644e68e6fd6aaba0464f0ea1687edf5748437cc9064960fffcdbe450ef0f18  dist/RuVoiceLegacy-release.apk
+e0a2bf471d3014d427890c771927d2a3912217014fe7db9b2d4807ac575a5641  models/v5_6_ru-mnn-fp32.rvmodel.zip
+c2e811cb7a0917a5baa4e6606d16e61e7bd84d5dd204a34fe274adb753f1a202  model-manifest/v5_6_ru-mnn-fp32.json
+311978af0074a9e341b2de38acafe8dd60bf7f345766722f2deba2127b46ad6d  app/src/main/jniLibs/armeabi-v7a/libruvoice_mnn.so

@@ -1,0 +1,337 @@
+Initialized native services in: /home/tshatmatis/.gradle/native
+Initialized jansi services in: /home/tshatmatis/.gradle/native
+Received JVM installation metadata from '/home/tshatmatis/.local/tools/jdk-17': {JAVA_HOME=/home/tshatmatis/.local/tools/jdk-17, JAVA_VERSION=17.0.21.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=17.0.21.1+2, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=17.0.21.1+2, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Checking if the launcher JVM can be re-used for build. To be re-used, the launcher JVM needs to match the parameters required for the build process: -XX:MaxMetaspaceSize=512m --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED -Xmx1536m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.6.3/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Starting process 'Gradle build daemon'. Working directory: /home/tshatmatis/.gradle/daemon/7.6.3 Command: /home/tshatmatis/.local/tools/jdk-17/bin/java -XX:MaxMetaspaceSize=512m --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED -Xmx1536m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -cp /home/tshatmatis/.local/tools/gradle-7.6.3/lib/gradle-launcher-7.6.3.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 7.6.3
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 0.46 secs.
+The client will now receive all logging from the daemon (pid: 5609). The daemon log file: /home/tshatmatis/.gradle/daemon/7.6.3/daemon-5609.out.log
+Daemon will be stopped at the end of the build 
+Using 16 worker leases.
+Received JVM installation metadata from '/home/tshatmatis/.local/tools/jdk-17': {JAVA_HOME=/home/tshatmatis/.local/tools/jdk-17, JAVA_VERSION=17.0.21.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=17.0.21.1+2, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=17.0.21.1+2, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Watching the file system is configured to be enabled if available
+Now considering [/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy] as hierarchies to watch
+File system watching is active
+Starting Build
+Settings evaluated using settings file '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/settings.gradle'.
+Projects loaded. Root project using build file '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/build.gradle'.
+Included projects: [root project 'RuVoiceLegacy', project ':app']
+
+> Configure project :
+Evaluating root project 'RuVoiceLegacy' using build file '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/build.gradle'.
+
+> Configure project :app
+Evaluating project ':app' using build file '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build.gradle'.
+Using default execution profile
+All projects evaluated.
+Task path ':app:testDebugUnitTest' matched project ':app'
+Task name matched 'testDebugUnitTest'
+Selected primary task 'testDebugUnitTest' from project :app
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Tasks to be executed: [task ':app:preBuild', task ':app:preDebugBuild', task ':app:compileDebugAidl', task ':app:compileDebugRenderscript', task ':app:generateDebugBuildConfig', task ':app:javaPreCompileDebug', task ':app:checkDebugAarMetadata', task ':app:generateDebugResValues', task ':app:mapDebugSourceSetPaths', task ':app:generateDebugResources', task ':app:mergeDebugResources', task ':app:createDebugCompatibleScreenManifests', task ':app:extractDeepLinksDebug', task ':app:processDebugMainManifest', task ':app:processDebugManifest', task ':app:processDebugManifestForPackage', task ':app:processDebugResources', task ':app:compileDebugJavaWithJavac', task ':app:bundleDebugClassesToRuntimeJar', task ':app:bundleDebugClassesToCompileJar', task ':app:preDebugUnitTestBuild', task ':app:javaPreCompileDebugUnitTest', task ':app:compileDebugUnitTestJavaWithJavac', task ':app:processDebugJavaRes', task ':app:processDebugUnitTestJavaRes', task ':app:testDebugUnitTest']
+Tasks that were excluded: []
+Resolve mutations for :app:preBuild (Thread[Execution worker,5,main]) started.
+:app:preBuild (Thread[Execution worker,5,main]) started.
+
+> Task :app:preBuild UP-TO-DATE
+Skipping task ':app:preBuild' as it has no actions.
+Resolve mutations for :app:preDebugBuild (Thread[Execution worker,5,main]) started.
+:app:preDebugBuild (Thread[Execution worker,5,main]) started.
+
+> Task :app:preDebugBuild UP-TO-DATE
+Skipping task ':app:preDebugBuild' as it has no actions.
+Resolve mutations for :app:compileDebugAidl (Thread[Execution worker,5,main]) started.
+:app:compileDebugAidl (Thread[Execution worker,5,main]) started.
+
+> Task :app:compileDebugAidl NO-SOURCE
+Watching 1 directories to track changes
+Watching 2 directories to track changes
+Skipping task ':app:compileDebugAidl' as it has no source files and no previous output files.
+Resolve mutations for :app:compileDebugRenderscript (Thread[Execution worker,5,main]) started.
+:app:compileDebugRenderscript (Thread[Execution worker,5,main]) started.
+
+> Task :app:compileDebugRenderscript NO-SOURCE
+Watching 2 directories to track changes
+Watching 2 directories to track changes
+Skipping task ':app:compileDebugRenderscript' as it has no source files and no previous output files.
+Resolve mutations for :app:generateDebugBuildConfig (Thread[Execution worker,5,main]) started.
+:app:generateDebugBuildConfig (Thread[Execution worker,5,main]) started.
+
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+Watching 6 directories to track changes
+Watching 7 directories to track changes
+Watching 8 directories to track changes
+Caching disabled for task ':app:generateDebugBuildConfig' because:
+  Build cache is disabled
+Skipping task ':app:generateDebugBuildConfig' as it is up-to-date.
+Resolve mutations for :app:javaPreCompileDebug (Thread[Execution worker,5,main]) started.
+:app:javaPreCompileDebug (Thread[Execution worker,5,main]) started.
+
+> Task :app:javaPreCompileDebug UP-TO-DATE
+Watching 9 directories to track changes
+Caching disabled for task ':app:javaPreCompileDebug' because:
+  Build cache is disabled
+Skipping task ':app:javaPreCompileDebug' as it is up-to-date.
+Resolve mutations for :app:checkDebugAarMetadata (Thread[Execution worker,5,main]) started.
+:app:checkDebugAarMetadata (Thread[Execution worker,5,main]) started.
+
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+Watching 10 directories to track changes
+Caching disabled for task ':app:checkDebugAarMetadata' because:
+  Build cache is disabled
+Skipping task ':app:checkDebugAarMetadata' as it is up-to-date.
+Resolve mutations for :app:generateDebugResValues (Thread[Execution worker,5,main]) started.
+:app:generateDebugResValues (Thread[Execution worker,5,main]) started.
+
+> Task :app:generateDebugResValues UP-TO-DATE
+Watching 11 directories to track changes
+Caching disabled for task ':app:generateDebugResValues' because:
+  Build cache is disabled
+Skipping task ':app:generateDebugResValues' as it is up-to-date.
+Resolve mutations for :app:mapDebugSourceSetPaths (Thread[Execution worker,5,main]) started.
+:app:mapDebugSourceSetPaths (Thread[Execution worker,5,main]) started.
+
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+Watching 12 directories to track changes
+Watching 19 directories to track changes
+Watching 19 directories to track changes
+Caching disabled for task ':app:mapDebugSourceSetPaths' because:
+  Build cache is disabled
+Skipping task ':app:mapDebugSourceSetPaths' as it is up-to-date.
+Resolve mutations for :app:generateDebugResources (Thread[Execution worker,5,main]) started.
+:app:generateDebugResources (Thread[Execution worker,5,main]) started.
+
+> Task :app:generateDebugResources UP-TO-DATE
+Skipping task ':app:generateDebugResources' as it has no actions.
+Resolve mutations for :app:mergeDebugResources (Thread[Execution worker,5,main]) started.
+:app:mergeDebugResources (Thread[Execution worker,5,main]) started.
+
+> Task :app:mergeDebugResources UP-TO-DATE
+Watching 22 directories to track changes
+Watching 23 directories to track changes
+Watching 24 directories to track changes
+Watching 28 directories to track changes
+Watching 29 directories to track changes
+Watching 30 directories to track changes
+Caching disabled for task ':app:mergeDebugResources' because:
+  Build cache is disabled
+Skipping task ':app:mergeDebugResources' as it is up-to-date.
+Resolve mutations for :app:createDebugCompatibleScreenManifests (Thread[Execution worker,5,main]) started.
+:app:createDebugCompatibleScreenManifests (Thread[Execution worker,5,main]) started.
+
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+Watching 31 directories to track changes
+Caching disabled for task ':app:createDebugCompatibleScreenManifests' because:
+  Build cache is disabled
+Skipping task ':app:createDebugCompatibleScreenManifests' as it is up-to-date.
+Resolve mutations for :app:extractDeepLinksDebug (Thread[Execution worker,5,main]) started.
+:app:extractDeepLinksDebug (Thread[Execution worker,5,main]) started.
+
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+Watching 32 directories to track changes
+Caching disabled for task ':app:extractDeepLinksDebug' because:
+  Build cache is disabled
+Skipping task ':app:extractDeepLinksDebug' as it is up-to-date.
+Resolve mutations for :app:processDebugMainManifest (Thread[Execution worker,5,main]) started.
+:app:processDebugMainManifest (Thread[Execution worker,5,main]) started.
+
+> Task :app:processDebugMainManifest UP-TO-DATE
+Watching 33 directories to track changes
+Watching 34 directories to track changes
+Watching 35 directories to track changes
+Watching 35 directories to track changes
+Caching disabled for task ':app:processDebugMainManifest' because:
+  Build cache is disabled
+Skipping task ':app:processDebugMainManifest' as it is up-to-date.
+Resolve mutations for :app:processDebugManifest (Thread[Execution worker,5,main]) started.
+:app:processDebugManifest (Thread[Execution worker,5,main]) started.
+
+> Task :app:processDebugManifest UP-TO-DATE
+Watching 36 directories to track changes
+Caching disabled for task ':app:processDebugManifest' because:
+  Build cache is disabled
+Skipping task ':app:processDebugManifest' as it is up-to-date.
+Resolve mutations for :app:processDebugManifestForPackage (Thread[Execution worker,5,main]) started.
+:app:processDebugManifestForPackage (Thread[Execution worker,5,main]) started.
+
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+Watching 37 directories to track changes
+Caching disabled for task ':app:processDebugManifestForPackage' because:
+  Build cache is disabled
+Skipping task ':app:processDebugManifestForPackage' as it is up-to-date.
+Resolve mutations for :app:processDebugResources (Thread[Execution worker,5,main]) started.
+:app:processDebugResources (Thread[Execution worker,5,main]) started.
+
+> Task :app:processDebugResources UP-TO-DATE
+Watching 38 directories to track changes
+Watching 39 directories to track changes
+Watching 40 directories to track changes
+Watching 41 directories to track changes
+Caching disabled for task ':app:processDebugResources' because:
+  Build cache is disabled
+Skipping task ':app:processDebugResources' as it is up-to-date.
+Resolve mutations for :app:compileDebugJavaWithJavac (Thread[Execution worker,5,main]) started.
+:app:compileDebugJavaWithJavac (Thread[Execution worker,5,main]) started.
+
+> Task :app:compileDebugJavaWithJavac
+Watching 50 directories to track changes
+Watching 50 directories to track changes
+Watching 51 directories to track changes
+Watching 51 directories to track changes
+Watching 60 directories to track changes
+Watching 61 directories to track changes
+Watching 62 directories to track changes
+Caching disabled for task ':app:compileDebugJavaWithJavac' because:
+  Build cache is disabled
+Task ':app:compileDebugJavaWithJavac' is not up-to-date because:
+  Input property 'stableSources' file /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/main/java/ru/ruvoicelegacy/tts/text/StressPlacer.java has changed.
+Watching 53 directories to track changes
+Watching 52 directories to track changes
+Watching 51 directories to track changes
+Created classpath snapshot for incremental compilation in 0.002 secs.
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/debug/java', not found
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/generated/aidl_source_output_dir/debug/out', not found
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/generated/renderscript_source_output_dir/debug/out', not found
+Compiling with toolchain '/home/tshatmatis/.local/tools/jdk-17'.
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/debug/java', not found
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/generated/aidl_source_output_dir/debug/out', not found
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/generated/renderscript_source_output_dir/debug/out', not found
+Compiling with JDK Java compiler API.
+Note: /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/main/java/ru/ruvoicelegacy/tts/ui/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Incremental compilation of 50 classes completed in 0.631 secs.
+Class dependency analysis for incremental compilation took 0.027 secs.
+Watching 60 directories to track changes
+Watching 61 directories to track changes
+Watching 62 directories to track changes
+Resolve mutations for :app:bundleDebugClassesToRuntimeJar (Thread[Execution worker,5,main]) started.
+:app:bundleDebugClassesToRuntimeJar (Thread[Execution worker,5,main]) started.
+Resolve mutations for :app:bundleDebugClassesToCompileJar (Thread[Execution worker Thread 2,5,main]) started.
+:app:bundleDebugClassesToCompileJar (Thread[Execution worker Thread 2,5,main]) started.
+Resolve mutations for :app:preDebugUnitTestBuild (Thread[Execution worker Thread 8,5,main]) started.
+:app:preDebugUnitTestBuild (Thread[Execution worker Thread 8,5,main]) started.
+
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+Skipping task ':app:preDebugUnitTestBuild' as it has no actions.
+Resolve mutations for :app:javaPreCompileDebugUnitTest (Thread[Execution worker Thread 8,5,main]) started.
+:app:javaPreCompileDebugUnitTest (Thread[Execution worker Thread 8,5,main]) started.
+
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+Watching 63 directories to track changes
+Caching disabled for task ':app:javaPreCompileDebugUnitTest' because:
+  Build cache is disabled
+Skipping task ':app:javaPreCompileDebugUnitTest' as it is up-to-date.
+Resolve mutations for :app:processDebugJavaRes (Thread[Execution worker Thread 8,5,main]) started.
+:app:processDebugJavaRes (Thread[Execution worker Thread 8,5,main]) started.
+
+> Task :app:processDebugJavaRes NO-SOURCE
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/main/resources', not found
+Watching 63 directories to track changes
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/debug/resources', not found
+Watching 63 directories to track changes
+Skipping task ':app:processDebugJavaRes' as it has no source files and no previous output files.
+work action resolve out (project :app) (Thread[Execution worker Thread 8,5,main]) started.
+Resolve mutations for :app:processDebugUnitTestJavaRes (Thread[Execution worker Thread 8,5,main]) started.
+:app:processDebugUnitTestJavaRes (Thread[Execution worker Thread 8,5,main]) started.
+
+> Task :app:processDebugUnitTestJavaRes NO-SOURCE
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/test/resources', not found
+Watching 64 directories to track changes
+file or directory '/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/src/testDebug/resources', not found
+Watching 64 directories to track changes
+Skipping task ':app:processDebugUnitTestJavaRes' as it has no source files and no previous output files.
+
+> Task :app:bundleDebugClassesToRuntimeJar
+Watching 63 directories to track changes
+Caching disabled for task ':app:bundleDebugClassesToRuntimeJar' because:
+  Build cache is disabled
+Task ':app:bundleDebugClassesToRuntimeJar' is not up-to-date because:
+  Input property 'inputDirs' file /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/intermediates/javac/debug/classes/ru/ruvoicelegacy/tts/text/StressPlacer.class has changed.
+Watching 62 directories to track changes
+Watching 65 directories to track changes
+work action resolve classes.jar (project :app) (Thread[Execution worker,5,main]) started.
+
+> Task :app:bundleDebugClassesToCompileJar
+Watching 63 directories to track changes
+Caching disabled for task ':app:bundleDebugClassesToCompileJar' because:
+  Build cache is disabled
+Task ':app:bundleDebugClassesToCompileJar' is not up-to-date because:
+  Input property 'inputDirs' file /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/intermediates/javac/debug/classes/ru/ruvoicelegacy/tts/text/StressPlacer.class has changed.
+Watching 62 directories to track changes
+Watching 66 directories to track changes
+work action resolve classes.jar (project :app) (Thread[Execution worker Thread 2,5,main]) started.
+Resolve mutations for :app:compileDebugUnitTestJavaWithJavac (Thread[Execution worker Thread 2,5,main]) started.
+:app:compileDebugUnitTestJavaWithJavac (Thread[Execution worker Thread 2,5,main]) started.
+
+> Task :app:compileDebugUnitTestJavaWithJavac UP-TO-DATE
+Watching 70 directories to track changes
+Watching 70 directories to track changes
+Watching 74 directories to track changes
+Watching 75 directories to track changes
+Watching 76 directories to track changes
+Transforming hamcrest-core-1.3.jar (org.hamcrest:hamcrest-core:1.3) with IdentityTransform
+Transforming junit-4.13.2.jar (junit:junit:4.13.2) with IdentityTransform
+Transforming json-20231013.jar (org.json:json:20231013) with IdentityTransform
+Caching disabled for IdentityTransform: /home/tshatmatis/.gradle/caches/modules-2/files-2.1/org.json/json/20231013/e22e0c040fe16f04ffdb85d851d77b07fc05ea52/json-20231013.jar because:
+  Build cache is disabled
+Caching disabled for IdentityTransform: /home/tshatmatis/.gradle/caches/modules-2/files-2.1/junit/junit/4.13.2/8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12/junit-4.13.2.jar because:
+  Build cache is disabled
+Caching disabled for IdentityTransform: /home/tshatmatis/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar because:
+  Build cache is disabled
+Skipping IdentityTransform: /home/tshatmatis/.gradle/caches/modules-2/files-2.1/junit/junit/4.13.2/8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12/junit-4.13.2.jar as it is up-to-date.
+Skipping IdentityTransform: /home/tshatmatis/.gradle/caches/modules-2/files-2.1/org.json/json/20231013/e22e0c040fe16f04ffdb85d851d77b07fc05ea52/json-20231013.jar as it is up-to-date.
+Skipping IdentityTransform: /home/tshatmatis/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar as it is up-to-date.
+Transforming hamcrest-core-1.3.jar (org.hamcrest:hamcrest-core:1.3) with IdentityTransform
+Transforming junit-4.13.2.jar (junit:junit:4.13.2) with IdentityTransform
+Transforming json-20231013.jar (org.json:json:20231013) with IdentityTransform
+Caching disabled for task ':app:compileDebugUnitTestJavaWithJavac' because:
+  Build cache is disabled
+Skipping task ':app:compileDebugUnitTestJavaWithJavac' as it is up-to-date.
+Resolve mutations for :app:testDebugUnitTest (Thread[Execution worker Thread 2,5,main]) started.
+:app:testDebugUnitTest (Thread[Execution worker Thread 2,5,main]) started.
+Gradle Test Executor 1 started executing tests.
+Gradle Test Executor 1 finished executing tests.
+
+> Task :app:testDebugUnitTest
+Watching 77 directories to track changes
+Watching 82 directories to track changes
+Watching 83 directories to track changes
+Watching 84 directories to track changes
+Transforming junit-4.13.2.jar (junit:junit:4.13.2) with IdentityTransform
+Transforming junit-4.13.2.jar (junit:junit:4.13.2) with IdentityTransform
+Transforming json-20231013.jar (org.json:json:20231013) with IdentityTransform
+Transforming json-20231013.jar (org.json:json:20231013) with IdentityTransform
+Transforming hamcrest-core-1.3.jar (org.hamcrest:hamcrest-core:1.3) with IdentityTransform
+Transforming hamcrest-core-1.3.jar (org.hamcrest:hamcrest-core:1.3) with IdentityTransform
+Transforming junit-4.13.2.jar (junit:junit:4.13.2) with IdentityTransform
+Transforming junit-4.13.2.jar (junit:junit:4.13.2) with IdentityTransform
+Transforming json-20231013.jar (org.json:json:20231013) with IdentityTransform
+Transforming json-20231013.jar (org.json:json:20231013) with IdentityTransform
+Transforming hamcrest-core-1.3.jar (org.hamcrest:hamcrest-core:1.3) with IdentityTransform
+Transforming hamcrest-core-1.3.jar (org.hamcrest:hamcrest-core:1.3) with IdentityTransform
+Watching 84 directories to track changes
+Transforming android.jar with MockableJarTransform
+Caching disabled for MockableJarTransform: /home/tshatmatis/.local/tools/android-sdk/platforms/android-33/android.jar because:
+  Build cache is disabled
+Skipping MockableJarTransform: /home/tshatmatis/.local/tools/android-sdk/platforms/android-33/android.jar as it is up-to-date.
+Transforming android.jar with MockableJarTransform
+Caching disabled for task ':app:testDebugUnitTest' because:
+  Build cache is disabled
+Task ':app:testDebugUnitTest' is not up-to-date because:
+  Input property 'stableClasspath' file /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/intermediates/runtime_app_classes_jar/debug/classes.jar has changed.
+Watching 83 directories to track changes
+Watching 78 directories to track changes
+Watching 77 directories to track changes
+Transforming android.jar with MockableJarTransform
+Starting process 'Gradle Test Executor 1'. Working directory: /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app Command: /home/tshatmatis/.local/tools/jdk-17/bin/java -Djava.awt.headless=true -Dorg.gradle.internal.worker.tmpdir=/home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/tmp/testDebugUnitTest/work -Dorg.gradle.native=false @/home/tshatmatis/.gradle/.tmp/gradle-worker-classpath18065706180560825962txt -Xmx512m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -ea worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 1'
+Successfully started process 'Gradle Test Executor 1'
+Finished generating test XML results (0.005 secs) into: /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/test-results/testDebugUnitTest
+Generating HTML test report...
+Finished generating test html results (0.01 secs) into: /home/tshatmatis/.gemini/antigravity/scratch/RuVoiceLegacy/app/build/reports/tests/testDebugUnitTest
+Watching 78 directories to track changes
+Watching 83 directories to track changes
+Watching 84 directories to track changes
+
+BUILD SUCCESSFUL in 5s
+18 actionable tasks: 4 executed, 14 up-to-date

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RuVoice Legacy</string>
+    <string name="sample_text_ru">Привет! Это проверка синтеза русской речи RuVoice Legacy. В замке на столе лежал атлас, а за окном белки прыгали по веткам.</string>
+</resources>

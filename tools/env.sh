@@ -1,0 +1,7 @@
+export JAVA_HOME="/home/tshatmatis/.local/tools/jdk-17"
+export ANDROID_HOME="/home/tshatmatis/.local/tools/android-sdk"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/23.2.8568313"
+export GRADLE_HOME="/home/tshatmatis/.local/tools/gradle-7.6.3"
+export VENV_SILERO="/home/tshatmatis/.local/tools/venv-silero"
+export PATH="$JAVA_HOME/bin:$GRADLE_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/build-tools/33.0.2:$ANDROID_HOME/platform-tools:$VENV_SILERO/bin:$PATH"

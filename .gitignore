@@ -1,0 +1,13 @@
+.gradle/
+app/build/
+build/
+keystore/
+local.properties
+models/upstream/
+models/onnx_v5_6_ru/
+models/mnn_v5_6_ru/
+models/*.rvmodel.zip
+*.iml
+
+__pycache__/
+*.pyc

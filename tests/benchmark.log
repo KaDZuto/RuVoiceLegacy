@@ -1,0 +1,108 @@
+<torch_package_0>.tts_package/multi_acc_v3_package.py:335: SyntaxWarning: invalid escape sequence '\^'
+  text = re.sub(r'[^{}]'.format(self.symbols[3:] + '\^'), '', text)
+[homo_zamok_castle] dur=3.89s time=0.118s rtf=0.030 rms=0.111
+[homo_zamok_lock] dur=3.39s time=0.049s rtf=0.014 rms=0.112
+[homo_muka_flour] dur=3.66s time=0.050s rtf=0.014 rms=0.106
+[homo_muka_torment] dur=3.86s time=0.058s rtf=0.015 rms=0.106
+[homo_atlas_map] dur=3.45s time=0.048s rtf=0.014 rms=0.131
+[homo_atlas_fabric] dur=3.52s time=0.048s rtf=0.014 rms=0.108
+[homo_organ_body] dur=3.17s time=0.044s rtf=0.014 rms=0.126
+[homo_organ_music] dur=3.45s time=0.048s rtf=0.014 rms=0.088
+[homo_plachu_pay] dur=3.06s time=0.042s rtf=0.014 rms=0.098
+[homo_plachu_cry] dur=3.27s time=0.047s rtf=0.014 rms=0.117
+[homo_vse_people] dur=3.09s time=0.045s rtf=0.014 rms=0.112
+[homo_vsyo_all] dur=4.08s time=0.058s rtf=0.014 rms=0.093
+[homo_strelki_clock] dur=3.85s time=0.055s rtf=0.014 rms=0.104
+[homo_strelki_shooters] dur=3.56s time=0.051s rtf=0.014 rms=0.128
+[homo_trusy_clothes] dur=4.08s time=0.055s rtf=0.014 rms=0.109
+[homo_trusy_cowards] dur=3.74s time=0.054s rtf=0.015 rms=0.119
+[homo_belki_squirrels] dur=3.91s time=0.055s rtf=0.014 rms=0.120
+[homo_belki_protein] dur=4.51s time=0.065s rtf=0.014 rms=0.120
+[homo_uzhe_already] dur=2.86s time=0.043s rtf=0.015 rms=0.109
+[homo_uzhe_narrower] dur=3.81s time=0.055s rtf=0.014 rms=0.109
+[grammar_complex] dur=5.01s time=0.082s rtf=0.016 rms=0.112
+[names_surnames] dur=5.20s time=0.077s rtf=0.015 rms=0.124
+[toponyms] dur=5.03s time=0.073s rtf=0.015 rms=0.109
+[numbers_cardinals_ordinals] dur=9.04s time=0.137s rtf=0.015 rms=0.104
+[dates_and_time] dur=10.45s time=0.154s rtf=0.015 rms=0.101
+[currency_percent_units] dur=13.89s time=0.213s rtf=0.015 rms=0.098
+[phone_and_abbrevs] dur=11.22s time=0.148s rtf=0.013 rms=0.095
+[questions_and_exclam] dur=4.74s time=0.063s rtf=0.013 rms=0.124
+[mixed_latin_symbols] dur=6.65s time=0.086s rtf=0.013 rms=0.101
+[long_multiparagraph] dur=26.24s time=0.341s rtf=0.013 rms=0.097
+
+SUMMARY:
+{
+  "model": "v5_6_ru-mnn-fp32",
+  "runtime": "Alibaba MNN 3.6.2 (2 threads, x86_64 host)",
+  "corpus_count": 30,
+  "model_load_time_s": 0.167,
+  "first_synth_time_s": 0.118,
+  "mean_rtf_x86": 0.0145,
+  "total_audio_s": 169.69,
+  "total_synth_s": 2.46,
+  "repeated_20x_time_s": 1.058,
+  "rss_before_repeat_mb": 544.22,
+  "rss_after_repeat_mb": 544.23,
+  "peak_rss_hwm_mb": 562.55,
+  "speaker_checks": {
+    "aidar": {
+      "speaker_id": 0,
+      "audio_dur_s": 4.713,
+      "synth_time_s": 0.061,
+      "rms": 0.1432,
+      "wav_file": "tests/wav/speaker_aidar.wav"
+    },
+    "baya": {
+      "speaker_id": 1,
+      "audio_dur_s": 4.537,
+      "synth_time_s": 0.06,
+      "rms": 0.1442,
+      "wav_file": "tests/wav/speaker_baya.wav"
+    },
+    "kseniya": {
+      "speaker_id": 2,
+      "audio_dur_s": 4.438,
+      "synth_time_s": 0.058,
+      "rms": 0.142,
+      "wav_file": "tests/wav/speaker_kseniya.wav"
+    },
+    "eugene": {
+      "speaker_id": 3,
+      "audio_dur_s": 3.625,
+      "synth_time_s": 0.049,
+      "rms": 0.0959,
+      "wav_file": "tests/wav/speaker_eugene.wav"
+    },
+    "xenia": {
+      "speaker_id": 4,
+      "audio_dur_s": 3.888,
+      "synth_time_s": 0.053,
+      "rms": 0.1115,
+      "wav_file": "tests/wav/speaker_xenia.wav"
+    }
+  },
+  "pytorch_parity": [
+    {
+      "id": "homo_zamok_castle",
+      "rmse": 0.00033,
+      "snr_db": 50.58
+    },
+    {
+      "id": "homo_zamok_lock",
+      "rmse": 0.0003,
+      "snr_db": 51.57
+    },
+    {
+      "id": "homo_muka_flour",
+      "rmse": 0.00081,
+      "snr_db": 42.33
+    },
+    {
+      "id": "homo_muka_torment",
+      "rmse": 0.00057,
+      "snr_db": 45.42
+    }
+  ]
+}
+The device supports: i8sdot:0, fp16:0, i8mm: 0, sve2: 0, sme2: 0, perfCores: 0

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "homo_zamok_castle",
+    "category": "homograph",
+    "target_word": "замок",
+    "expected_stressed": "з+амок",
+    "text": "На высокой горе стоял древний королевский замок с каменными башнями."
+  },
+  {
+    "id": "homo_zamok_lock",
+    "category": "homograph",
+    "target_word": "замок",
+    "expected_stressed": "зам+ок",
+    "text": "Слесарь вставил ключ в дверной замок и повернул его дважды."
+  },
+  {
+    "id": "homo_muka_flour",
+    "category": "homograph",
+    "target_word": "мука",
+    "expected_stressed": "мук+а",
+    "text": "Для вкусного пирога нужна свежая пшеничная мука высшего сорта."
+  },
+  {
+    "id": "homo_muka_torment",
+    "category": "homograph",
+    "target_word": "мука",
+    "expected_stressed": "м+уку",
+    "text": "Ожидание ответа без новостей превратилось в настоящую душевную муку."
+  },
+  {
+    "id": "homo_atlas_map",
+    "category": "homograph",
+    "target_word": "атлас",
+    "expected_stressed": "+атлас",
+    "text": "На письменном столе лежал большой географический атлас мира."
+  },
+  {
+    "id": "homo_atlas_fabric",
+    "category": "homograph",
+    "target_word": "атлас",
+    "expected_stressed": "атл+аса",
+    "text": "Праздничное платье было сшито из блестящего шёлкового атласа."
+  },
+  {
+    "id": "homo_organ_body",
+    "category": "homograph",
+    "target_word": "орган",
+    "expected_stressed": "+органом",
+    "text": "Сердце является важнейшим внутренним органом человека."
+  },
+  {
+    "id": "homo_organ_music",
+    "category": "homograph",
+    "target_word": "орган",
+    "expected_stressed": "орг+ан",
+    "text": "В старинном соборе торжественно звучал концертный орган Баха."
+  },
+  {
+    "id": "homo_plachu_pay",
+    "category": "homograph",
+    "target_word": "плачу",
+    "expected_stressed": "плач+у",
+    "text": "Я всегда плачу за покупки банковской картой на кассе."
+  },
+  {
+    "id": "homo_plachu_cry",
+    "category": "homograph",
+    "target_word": "плачу",
+    "expected_stressed": "пл+ачу",
+    "text": "От горькой обиды я иногда тихо плачу слезами в комнате."
+  },
+  {
+    "id": "homo_vse_people",
+    "category": "homograph",
+    "target_word": "все",
+    "expected_stressed": "вс+е",
+    "text": "Сегодня все студенты пришли на утреннюю лекцию вовремя."
+  },
+  {
+    "id": "homo_vsyo_all",
+    "category": "homograph",
+    "target_word": "всё",
+    "expected_stressed": "вс+ё",
+    "text": "Несмотря на усталость, все это время работа шла хорошо и все готово."
+  },
+  {
+    "id": "homo_strelki_clock",
+    "category": "homograph",
+    "target_word": "стрелки",
+    "expected_stressed": "стр+елки",
+    "text": "На старых настенных часах золотые стрелки показывали ровно полночь."
+  },
+  {
+    "id": "homo_strelki_shooters",
+    "category": "homograph",
+    "target_word": "стрелки",
+    "expected_stressed": "стрелк+и",
+    "text": "Меткие стрелки из отряда попали точно в цель на соревнованиях."
+  },
+  {
+    "id": "homo_trusy_clothes",
+    "category": "homograph",
+    "target_word": "трусы",
+    "expected_stressed": "тр+усы",
+    "text": "В спортивную сумку положили футболку, носки и плавательные трусы."
+  },
+  {
+    "id": "homo_trusy_cowards",
+    "category": "homograph",
+    "target_word": "трусы",
+    "expected_stressed": "трус+ы",
+    "text": "Боязливые трусы испугались грозы и убежали прятаться в подвал."
+  },
+  {
+    "id": "homo_belki_squirrels",
+    "category": "homograph",
+    "target_word": "белки",
+    "expected_stressed": "б+елки",
+    "text": "В сосновом парке пушистые белки ловко прыгали по веткам за орехами."
+  },
+  {
+    "id": "homo_belki_protein",
+    "category": "homograph",
+    "target_word": "белки",
+    "expected_stressed": "белк+и",
+    "text": "В сбалансированном питании важны белки, жиры, углеводы и витамины."
+  },
+  {
+    "id": "homo_uzhe_already",
+    "category": "homograph",
+    "target_word": "уже",
+    "expected_stressed": "уж+е",
+    "text": "Поезд уже прибыл на платформу центрального вокзала."
+  },
+  {
+    "id": "homo_uzhe_narrower",
+    "category": "homograph",
+    "target_word": "уже",
+    "expected_stressed": "+уже",
+    "text": "Горная тропа стала намного уже, чем широкая лесная дорога."
+  },
+  {
+    "id": "grammar_complex",
+    "category": "grammar",
+    "text": "Предоставляющиеся высококвалифицированным специалистам возможности переосмысливаются ежегодно."
+  },
+  {
+    "id": "names_surnames",
+    "category": "names",
+    "text": "Александр Сергеевич Пушкин и Анна Андреевна Ахматова встретились с профессором Ивановым."
+  },
+  {
+    "id": "toponyms",
+    "category": "toponyms",
+    "text": "Маршрут пролегал через Нижний Новгород, Екатеринбург, Владивосток и озеро Байкал."
+  },
+  {
+    "id": "numbers_cardinals_ordinals",
+    "category": "numbers",
+    "text": "В 21-м веке 1450 участников заняли 1-е, 2-е и 3-е места, а температура упала до -12 градусов."
+  },
+  {
+    "id": "dates_and_time",
+    "category": "datetime",
+    "text": "Заседание назначено на 07.12.2026 г. в 14:30, а отчёт за 1999 г. примут в 09:05."
+  },
+  {
+    "id": "currency_percent_units",
+    "category": "units",
+    "text": "Скидка 15% снизила цену с 2450 ₽ до 2082,5 ₽; посылка весит 3,5 кг, скорость 60 км/ч, мороз -5 °C."
+  },
+  {
+    "id": "phone_and_abbrevs",
+    "category": "abbrev",
+    "text": "Звоните по номеру +7 (916) 123-45-67: ул. Ленина, д. 12, кв. 45, ГОСТ РФ, МГУ и т.д."
+  },
+  {
+    "id": "questions_and_exclam",
+    "category": "prosody",
+    "text": "Почему вы опоздали? Вы проверили модель, правда? Отличная работа!"
+  },
+  {
+    "id": "mixed_latin_symbols",
+    "category": "latin_symbols",
+    "text": "На планшете Android с CPU ARM подключён Wi-Fi № 2 & Bluetooth: проверка SHA-256 = OK!"
+  },
+  {
+    "id": "long_multiparagraph",
+    "category": "long_text",
+    "text": "Утро в старинном городе началось спокойно. На площади у ратуши открылись маленькие лавки, где продавали свежую выпечку, мёд и травяной чай.\n\nК полудню солнце поднялось высоко, а набережная наполнилась голосами прохожих. Туристы рассматривали старинный замок на холме, сверяли маршрут по географическому атласу и делали фотографии на память.\n\nВечером в концертном зале прозвучала музыка для органа, и все слушатели долго аплодировали исполнителям."
+  }
+]
