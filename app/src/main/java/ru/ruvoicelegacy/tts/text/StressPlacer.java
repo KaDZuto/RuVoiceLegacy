@@ -4,7 +4,7 @@ import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -71,10 +71,11 @@ public final class StressPlacer {
         BUILTIN_STRESS.put("восемьсот", 6);
     }
 
-    // Compact dictionary storage: one UTF-16 blob with tab-separated entries,
-    // sorted by word, plus per-entry start offsets and packed stress data.
-    // 500k+ entries stay around 20 MB instead of ~100 MB with a HashMap.
-    private String dictBlob = "";
+    // Compact dictionary storage: words as sorted UTF-8 bytes, plus per-entry
+    // start offsets and packed stress data. 569k entries need ~10 MB instead of
+    // ~100 MB with a HashMap, which matters on 1 GB devices with a ~68 MB heap.
+    private byte[] dictBlob = new byte[0];
+    private int dictBlobEnd = 0;
     private int[] dictOffsets = new int[0];
     private int[] dictPacked = new int[0];
 
@@ -86,11 +87,12 @@ public final class StressPlacer {
     }
 
     public synchronized void loadFromStream(InputStream in) throws IOException {
-        dictBlob = "";
+        dictBlob = new byte[0];
+        dictBlobEnd = 0;
         dictOffsets = new int[0];
         dictPacked = new int[0];
         if (in == null) return;
-        DataInputStream dis = new DataInputStream(new BufferedInputStream(in, 65536));
+        DataInputStream dis = new DataInputStream(new BufferedInputStream(in, 32768));
         try {
             byte[] magic = new byte[4];
             dis.readFully(magic);
@@ -104,52 +106,76 @@ public final class StressPlacer {
             int b3 = dis.readUnsignedByte();
             int count = b0 | (b1 << 8) | (b2 << 16) | (b3 << 24);
 
-            InputStreamReader isr = new InputStreamReader(dis, "UTF-8");
-            StringBuilder sb = new StringBuilder(count > 0 ? count * 16 : 32768);
-            char[] cbuf = new char[65536];
-            int n;
-            while ((n = isr.read(cbuf)) > 0) {
-                sb.append(cbuf, 0, n);
-            }
-            String blob = sb.toString();
-            sb = null;
-
-            int[] starts = new int[count > 0 ? count : 1];
-            int[] packed = new int[starts.length];
+            int capacity = count > 0 ? count : 1;
+            int[] starts = new int[capacity];
+            int[] packed = new int[capacity];
+            // Entries are words (Cyrillic, 2 bytes per char in UTF-8) plus a
+            // tab-separated stress/yo pair. 10 bytes per entry is a safe start.
+            byte[] blob = new byte[Math.max(1024, capacity * 10)];
+            byte[] lineWord = new byte[64];
+            int blobLen = 0;
             int entries = 0;
-            int start = 0;
-            int len = blob.length();
-            for (int i = 0; i <= len; i++) {
-                if (i == len || blob.charAt(i) == '\n') {
-                    if (i > start && entries < starts.length) {
-                        int t1 = blob.indexOf('\t', start);
-                        int t2 = (t1 >= 0) ? blob.indexOf('\t', t1 + 1) : -1;
-                        if (t1 > start && t2 > t1 && t2 < i) {
-                            int stressPos = parseInt(blob, t1 + 1, t2);
-                            int yoPos = parseInt(blob, t2 + 1, i);
-                            if (stressPos >= 0) {
-                                starts[entries] = start;
-                                packed[entries] = (stressPos & 0xFFFF)
-                                        | (((yoPos < 0 ? 0xFFFF : yoPos) & 0xFFFF) << 16);
-                                entries++;
+            int wordLen = 0;
+            int field = 0;
+            int num = 0;
+            int stress = -1;
+            boolean neg = false;
+
+            byte[] buf = new byte[32768];
+            int n;
+            while ((n = dis.read(buf)) > 0) {
+                for (int k = 0; k < n; k++) {
+                    int b = buf[k] & 0xFF;
+                    if (b == '\n') {
+                        int yo = (field >= 2) ? (neg ? -num : num) : -1;
+                        if (wordLen > 0 && stress >= 0 && entries < capacity) {
+                            if (blobLen + wordLen > blob.length) {
+                                int newCap = Math.max(blob.length + (blob.length >> 1), blobLen + wordLen);
+                                blob = Arrays.copyOf(blob, newCap);
                             }
+                            System.arraycopy(lineWord, 0, blob, blobLen, wordLen);
+                            starts[entries] = blobLen;
+                            packed[entries] = (stress & 0xFFFF)
+                                    | (((yo < 0 ? 0xFFFF : yo) & 0xFFFF) << 16);
+                            entries++;
+                            blobLen += wordLen;
                         }
+                        wordLen = 0;
+                        field = 0;
+                        num = 0;
+                        stress = -1;
+                        neg = false;
+                    } else if (b == '\t') {
+                        if (field == 0) {
+                            field = 1;
+                            num = 0;
+                            neg = false;
+                        } else if (field == 1) {
+                            stress = neg ? -num : num;
+                            field = 2;
+                            num = 0;
+                            neg = false;
+                        }
+                    } else if (field == 0) {
+                        if (wordLen == lineWord.length) {
+                            lineWord = Arrays.copyOf(lineWord, wordLen * 2);
+                        }
+                        lineWord[wordLen++] = (byte) b;
+                    } else {
+                        if (b == '-') neg = true;
+                        else if (b >= '0' && b <= '9') num = num * 10 + (b - '0');
                     }
-                    start = i + 1;
                 }
             }
             if (entries == 0 && count > 0) {
                 throw new IOException("Empty dictionary despite header count " + count);
             }
             if (entries != starts.length) {
-                int[] s2 = new int[entries];
-                int[] p2 = new int[entries];
-                System.arraycopy(starts, 0, s2, 0, entries);
-                System.arraycopy(packed, 0, p2, 0, entries);
-                starts = s2;
-                packed = p2;
+                starts = Arrays.copyOf(starts, entries);
+                packed = Arrays.copyOf(packed, entries);
             }
             dictBlob = blob;
+            dictBlobEnd = blobLen;
             dictOffsets = starts;
             dictPacked = packed;
         } finally {
@@ -157,29 +183,13 @@ public final class StressPlacer {
         }
     }
 
-    private static int parseInt(String s, int from, int to) {
-        int v = 0;
-        boolean neg = false;
-        int i = from;
-        if (i < to && s.charAt(i) == '-') {
-            neg = true;
-            i++;
-        }
-        if (i >= to) return -1;
-        for (; i < to; i++) {
-            char c = s.charAt(i);
-            if (c < '0' || c > '9') return -1;
-            v = v * 10 + (c - '0');
-        }
-        return neg ? -v : v;
-    }
-
     private int findEntry(String word) {
         int lo = 0;
         int hi = dictOffsets.length - 1;
         while (lo <= hi) {
             int mid = (lo + hi) >>> 1;
-            int cmp = compareWordToEntry(word, dictOffsets[mid]);
+            int end = (mid + 1 < dictOffsets.length) ? dictOffsets[mid + 1] : dictBlobEnd;
+            int cmp = compareWordToEntry(word, dictOffsets[mid], end);
             if (cmp == 0) return mid;
             if (cmp < 0) hi = mid - 1;
             else lo = mid + 1;
@@ -187,23 +197,36 @@ public final class StressPlacer {
         return -1;
     }
 
-    private int compareWordToEntry(String word, int start) {
+    /** Compares a Java string with one UTF-8 encoded dictionary entry. */
+    private int compareWordToEntry(String word, int start, int end) {
         int i = 0;
         int j = start;
         int wl = word.length();
-        int bl = dictBlob.length();
         while (true) {
             boolean wordEnd = i >= wl;
-            boolean entryEnd = j >= bl || dictBlob.charAt(j) == '\t';
+            boolean entryEnd = j >= end;
             if (wordEnd || entryEnd) {
                 if (wordEnd && entryEnd) return 0;
                 return wordEnd ? -1 : 1;
             }
+            int b0 = dictBlob[j] & 0xFF;
+            char ec;
+            if (b0 < 0x80) {
+                ec = (char) b0;
+                j += 1;
+            } else if ((b0 & 0xE0) == 0xC0) {
+                int b1 = dictBlob[j + 1] & 0xFF;
+                ec = (char) (((b0 & 0x1F) << 6) | (b1 & 0x3F));
+                j += 2;
+            } else {
+                int b1 = dictBlob[j + 1] & 0xFF;
+                int b2 = dictBlob[j + 2] & 0xFF;
+                ec = (char) (((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F));
+                j += 3;
+            }
             char a = word.charAt(i);
-            char b = dictBlob.charAt(j);
-            if (a != b) return a - b;
+            if (a != ec) return a - ec;
             i++;
-            j++;
         }
     }
 
