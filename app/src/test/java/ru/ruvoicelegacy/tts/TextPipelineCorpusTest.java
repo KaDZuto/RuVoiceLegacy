@@ -55,7 +55,7 @@ public class TextPipelineCorpusTest {
         assertTrue("Missing stress_ru.bin", stressBin.isFile());
 
         StressPlacer placer = new StressPlacer(new FileInputStream(stressBin));
-        assertTrue("Dictionary too small", placer.getDictionarySize() > 19000);
+        assertTrue("Dictionary too small", placer.getDictionarySize() > 500000);
 
         File tmpDict = File.createTempFile("ruvoice_dict_test", ".json");
         tmpDict.deleteOnExit();

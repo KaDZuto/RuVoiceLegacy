@@ -1,4 +1,4 @@
-# RuVoice Legacy (`Sanechka_TTS`)
+# RuVoice Legacy
 
 **Автономный системный движок синтеза русской речи (`android.speech.tts.TextToSpeechService`) на базе модели Silero `v5_6_ru` и нативного runtime Alibaba MNN 3.6.2 для старых планшетов Android API 16 / API 19 (`armeabi-v7a`, ARM Cortex-A9, 1 GB RAM).**
 

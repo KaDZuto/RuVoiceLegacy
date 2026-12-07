@@ -1,7 +1,6 @@
 package ru.ruvoicelegacy.tts.text;
 
 import java.io.BufferedInputStream;
-import java.io.BufferedReader;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -16,7 +15,7 @@ import java.util.regex.Pattern;
  * Places '+' stress markers on Russian words using:
  *   1. UserDictionaryStore custom stress/term overrides (highest priority)
  *   2. Already-stressed words (explicit '+' or MorphHomographResolver output)
- *   3. Offline dictionary stress_ru.bin (19,660 entries from MIT silero-stress)
+ *   3. Offline dictionary stress_ru.bin (RUAccent + silero-stress merged forms)
  *   4. 'ё' automatic stress rule + Russian morphological suffix heuristic fallback
  */
 public final class StressPlacer {
@@ -72,7 +71,12 @@ public final class StressPlacer {
         BUILTIN_STRESS.put("восемьсот", 6);
     }
 
-    private final Map<String, long[]> dict = new HashMap<String, long[]>(24000);
+    // Compact dictionary storage: one UTF-16 blob with tab-separated entries,
+    // sorted by word, plus per-entry start offsets and packed stress data.
+    // 500k+ entries stay around 20 MB instead of ~100 MB with a HashMap.
+    private String dictBlob = "";
+    private int[] dictOffsets = new int[0];
+    private int[] dictPacked = new int[0];
 
     public StressPlacer() {
     }
@@ -82,9 +86,11 @@ public final class StressPlacer {
     }
 
     public synchronized void loadFromStream(InputStream in) throws IOException {
-        dict.clear();
+        dictBlob = "";
+        dictOffsets = new int[0];
+        dictPacked = new int[0];
         if (in == null) return;
-        DataInputStream dis = new DataInputStream(new BufferedInputStream(in, 32768));
+        DataInputStream dis = new DataInputStream(new BufferedInputStream(in, 65536));
         try {
             byte[] magic = new byte[4];
             dis.readFully(magic);
@@ -97,29 +103,112 @@ public final class StressPlacer {
             int b2 = dis.readUnsignedByte();
             int b3 = dis.readUnsignedByte();
             int count = b0 | (b1 << 8) | (b2 << 16) | (b3 << 24);
-            BufferedReader br = new BufferedReader(new InputStreamReader(dis, "UTF-8"), 32768);
-            String line;
-            while ((line = br.readLine()) != null) {
-                int t1 = line.indexOf('\t');
-                if (t1 <= 0) continue;
-                int t2 = line.indexOf('\t', t1 + 1);
-                if (t2 <= t1) continue;
-                String word = line.substring(0, t1);
-                int stressPos = Integer.parseInt(line.substring(t1 + 1, t2));
-                int yoPos = Integer.parseInt(line.substring(t2 + 1));
-                long packed = (((long) stressPos) & 0xFFFFFFFFL) | (((long) yoPos) << 32);
-                dict.put(word, new long[]{packed});
+
+            InputStreamReader isr = new InputStreamReader(dis, "UTF-8");
+            StringBuilder sb = new StringBuilder(count > 0 ? count * 16 : 32768);
+            char[] cbuf = new char[65536];
+            int n;
+            while ((n = isr.read(cbuf)) > 0) {
+                sb.append(cbuf, 0, n);
             }
-            if (dict.size() == 0 && count > 0) {
+            String blob = sb.toString();
+            sb = null;
+
+            int[] starts = new int[count > 0 ? count : 1];
+            int[] packed = new int[starts.length];
+            int entries = 0;
+            int start = 0;
+            int len = blob.length();
+            for (int i = 0; i <= len; i++) {
+                if (i == len || blob.charAt(i) == '\n') {
+                    if (i > start && entries < starts.length) {
+                        int t1 = blob.indexOf('\t', start);
+                        int t2 = (t1 >= 0) ? blob.indexOf('\t', t1 + 1) : -1;
+                        if (t1 > start && t2 > t1 && t2 < i) {
+                            int stressPos = parseInt(blob, t1 + 1, t2);
+                            int yoPos = parseInt(blob, t2 + 1, i);
+                            if (stressPos >= 0) {
+                                starts[entries] = start;
+                                packed[entries] = (stressPos & 0xFFFF)
+                                        | (((yoPos < 0 ? 0xFFFF : yoPos) & 0xFFFF) << 16);
+                                entries++;
+                            }
+                        }
+                    }
+                    start = i + 1;
+                }
+            }
+            if (entries == 0 && count > 0) {
                 throw new IOException("Empty dictionary despite header count " + count);
             }
+            if (entries != starts.length) {
+                int[] s2 = new int[entries];
+                int[] p2 = new int[entries];
+                System.arraycopy(starts, 0, s2, 0, entries);
+                System.arraycopy(packed, 0, p2, 0, entries);
+                starts = s2;
+                packed = p2;
+            }
+            dictBlob = blob;
+            dictOffsets = starts;
+            dictPacked = packed;
         } finally {
             dis.close();
         }
     }
 
+    private static int parseInt(String s, int from, int to) {
+        int v = 0;
+        boolean neg = false;
+        int i = from;
+        if (i < to && s.charAt(i) == '-') {
+            neg = true;
+            i++;
+        }
+        if (i >= to) return -1;
+        for (; i < to; i++) {
+            char c = s.charAt(i);
+            if (c < '0' || c > '9') return -1;
+            v = v * 10 + (c - '0');
+        }
+        return neg ? -v : v;
+    }
+
+    private int findEntry(String word) {
+        int lo = 0;
+        int hi = dictOffsets.length - 1;
+        while (lo <= hi) {
+            int mid = (lo + hi) >>> 1;
+            int cmp = compareWordToEntry(word, dictOffsets[mid]);
+            if (cmp == 0) return mid;
+            if (cmp < 0) hi = mid - 1;
+            else lo = mid + 1;
+        }
+        return -1;
+    }
+
+    private int compareWordToEntry(String word, int start) {
+        int i = 0;
+        int j = start;
+        int wl = word.length();
+        int bl = dictBlob.length();
+        while (true) {
+            boolean wordEnd = i >= wl;
+            boolean entryEnd = j >= bl || dictBlob.charAt(j) == '\t';
+            if (wordEnd || entryEnd) {
+                if (wordEnd && entryEnd) return 0;
+                return wordEnd ? -1 : 1;
+            }
+            char a = word.charAt(i);
+            char b = dictBlob.charAt(j);
+            if (a != b) return a - b;
+            i++;
+            j++;
+        }
+    }
+
     public int getDictionarySize() {
-        return dict.size();
+        return dictOffsets.length;
     }
 
     public String placeStress(String text, UserDictionaryStore userDict) {
@@ -181,12 +270,13 @@ public final class StressPlacer {
             return token.substring(0, bi) + "+" + token.substring(bi);
         }
 
-        // 5. Offline dictionary lookup (silero-stress exceptions)
-        long[] entry = dict.get(plainLower);
-        if (entry != null) {
-            long packed = entry[0];
-            int stressPos = (int) (packed & 0xFFFFFFFFL);
-            int yoPos = (int) (packed >> 32);
+        // 5. Offline dictionary lookup (silero-stress / RUAccent merged exceptions)
+        int entryIdx = findEntry(plainLower);
+        if (entryIdx >= 0) {
+            int packed = dictPacked[entryIdx];
+            int stressPos = packed & 0xFFFF;
+            int yoPos = (packed >>> 16) & 0xFFFF;
+            if (yoPos == 0xFFFF) yoPos = -1;
             String base = token;
             if (yoPos >= 0 && yoPos < base.length()) {
                 char c = base.charAt(yoPos);

@@ -24,10 +24,18 @@
 
 ## 3. Модуль ударений и словари
 
+- **RUAccent (`ruaccent/accentuator`, MIT):**
+  - **Источник:** `https://huggingface.co/ruaccent/accentuator` (`dictionary/accents.json.gz`, `accents_nn.json.gz`, `yo_words.json.gz`, `yo_homographs.json.gz`), `https://github.com/Den4ikAI/ruaccent`
+  - **Лицензия:** **MIT License**.
+  - **Использование:** Основной источник форм ударений для `app/src/main/assets/stress_ru.bin` (частотный отбор ~600 тыс. форм). Атрибуция сохранена в этом документе; текст лицензии MIT не изменяется.
+- **OpenSubtitles frequency list (`hermitdave/FrequencyWords`, MIT):**
+  - **Источник:** `https://github.com/hermitdave/FrequencyWords` (`content/2018/ru/ru_full.txt`)
+  - **Лицензия:** **MIT License**.
+  - **Использование:** Только для ранжирования форм при отборе словаря; список не распространяется в APK.
 - **Silero Stress (`snakers4/silero-stress`, PyPI `silero-stress==1.5`):**
   - **Источник:** `https://github.com/snakers4/silero-stress`
   - **Лицензия:** **MIT License** (`models/upstream/silero-stress.LICENSE`).
-  - **Использование:** Исследование логики постановки ударений и омографов; извлечение компактных словарных данных ударений/исключений в бинарный ресурс `app/src/main/assets/stress_ru.bin` с сохранением MIT-уведомления.
+  - **Использование:** Дополнительные исключения/омографы, объединённые с RUAccent в `stress_ru.bin`; контекстный резолвер омографов `MorphHomographResolver`.
 - **RuVoice (`kost-t-human/ruvoice-tts`):**
   - **Источник:** `https://github.com/kost-t-human/ruvoice-tts` (`master`)
   - **Лицензия:** **CC BY-NC-SA 4.0**.

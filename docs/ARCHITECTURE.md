@@ -41,7 +41,7 @@ flowchart LR
 6. `AbbrevLatinNormalizer`: спецсимволы (`№`, `§`, `±`, `=`, `&`, `@`, `#`), частые сокращения (`и т.д.`, `ул.`, `д.`, `кв.`, `стр.`), русские аббревиатуры (`РФ`, `МГУ`, `ГОСТ`, `НДС`), словарь и фонетическая транслитерация латиницы (`Android`, `Wi-Fi`, `Bluetooth`, `SHA-256`).
 7. `UserDictionaryStore` (`AFTER_NORM` / `TERMS` / `NAMES`): пользовательские правила терминов и имён.
 8. `MorphHomographResolver`: контекстное разрешение омографов (`замок`, `мука`, `атлас`, `орган`, `плачу`, `все/всё`, `стрелки`, `трусы`, `белки`, `уже`, `село`, `дома`, `стоит`, `пила`, `хлопок`, `ирис`, `полки`, `кружки`, `мел`) + безопасное восстановление `ё`.
-9. `StressPlacer`: приоритет: пользовательский словарь -> явное `+` -> правило `ё` -> встроенная таблица числительных/единиц -> офлайн-словарь `assets/stress_ru.bin` (19 660 форм из MIT `silero-stress`) -> суффиксальная эвристика.
+9. `StressPlacer`: приоритет: пользовательский словарь -> явное `+` -> правило `ё` -> встроенная таблица числительных/единиц -> офлайн-словарь `assets/stress_ru.bin` (частотные формы из MIT `RUAccent` и `silero-stress`) -> суффиксальная эвристика.
 10. `SentenceSegmenter` и `SileroTokenizer`: нарезка длинных текстов на сегменты (~280 символов) и кодирование в 47-символьный алфавит `v5_6_ru` с классификацией интонационных типов предложений (`st=0`, `wh_q=1`, `general_q=2`, `alternative_q=3`, `tag_q=4`, `exclam=5`).
 
 ### 2.3 Менеджер моделей (`model/`)
@@ -79,7 +79,7 @@ flowchart LR
 - `tools/env.sh` — переменные окружения SDK/NDK/JDK/Gradle/venv.
 - `tools/inspect_silero_models.py` — инспекция официальных `.pt` моделей Silero (`docs/silero_models_inspection.json`).
 - `tools/export_v5_6_ru.py` — clean-room экспорт `v5_6_ru.pt` в 5 ONNX и 5 MNN-графов + проверка L0/L1/L2 и динамического ресайза.
-- `tools/build_stress_data.py` — генерация `app/src/main/assets/stress_ru.bin` и `homographs_ru.json` из MIT `silero-stress`.
+- `tools/build_stress_data.py` — генерация `app/src/main/assets/stress_ru.bin` из MIT `RUAccent` (основной источник), MIT `silero-stress` (доп. исключения) и частотного списка OpenSubtitles; литературный корпус (опционально) используется только для ранжирования.
 - `tools/package_model.py` — сборка `v5_6_ru-mnn-fp32.rvmodel.zip` и 14-польного манифеста.
 - `tools/build_mnn_armv7.sh`, `tools/build_jni_armv7.sh` — кросс-компиляция MNN и JNI + аудит ELF/`SIGILL`.
 - `tools/run_corpus_benchmark.py` — прогон 30 тестовых текстов из `tests/corpus_ru.json` через MNN и замер памяти/RTF.
